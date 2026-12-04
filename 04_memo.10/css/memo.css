@@ -1,0 +1,283 @@
+@charset "utf-8";
+
+html {
+  /* ブラウザのデフォルトが16px */
+  /* デフォルトの16pxの代わりに1emが10pxになるように調整 */
+  font-size: 62.5%;
+}
+
+body {
+  line-height: 1.5;
+  font-size: 1.6rem; /* 16px */
+  font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN",
+    "Hiragino Sans", Meiryo, sans-serif;
+  text-align: center;
+  background-image: url(../img/zootopia1.jpg);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  min-height: 100vh;
+  margin: 0;
+}
+
+header,
+main,
+footer,
+h1,
+h2,
+h3,
+p,
+div,
+table,
+.field,
+.btn-area,
+.filler01 {
+  margin: 0.5em 0em 0em 0em;
+  padding: 0.1em;
+}
+
+th,
+td {
+  line-height: 1.2em;
+  padding: 0.1em;
+}
+
+/*******************************************************/
+/* 見出し                                              */
+/*******************************************************/
+h1 {
+  color: rgb(165, 243, 243);
+}
+
+h2 {
+  color: whitesmoke;
+  font-weight: 1000;
+}
+
+/*******************************************************/
+/* メイン                                              */
+/*******************************************************/
+/* KEY 入力エリア */
+.field01 {
+  position: relative;
+  height: 5em;
+}
+
+/* MEMO 入力エリア */
+.field02 {
+  position: relative;
+  height: 10em;
+}
+
+/* ラベル */
+label {
+  position: absolute;
+  left: 0.5em;
+  color: whitesmoke;
+  font-weight: 1000;
+}
+
+label::after {
+  margin-left: 1cm;
+  padding: 0px 6px 0px 6px;
+  border-radius: 4px;
+  font-size: 0.6em;
+  color: white;
+  background-color: #c44;
+  content: "必須";
+}
+
+/* テキストエリア */
+textarea {
+  position: absolute;
+  top: 2em;
+  left: 3em;
+}
+
+textarea::placeholder {
+  color: #46aef7;
+}
+
+/* ボタン */
+.btn-area {
+  margin-left: 3em;
+  text-align: left;
+}
+
+#save,
+#select,
+#del,
+#allClear {
+  padding: 0.5em;
+  border-radius: 0.3em;
+  color: whitesmoke;
+  font-size: 1em;
+  background: rgb(26, 212, 212);
+  cursor: pointer;
+}
+
+.trash {
+  cursor: pointer;
+  width: 1.8em;
+  height: auto;
+}
+
+table {
+  table-layout: fixed;
+  width: 80%;
+  margin-left: 3em;
+  border-collapse: collapse;
+  opacity: 0.9;
+}
+
+table th {
+  background: rgb(26, 212, 212);
+}
+
+table th,
+table td {
+  padding: 0.5em 0;
+  border: solid 0.1em #fff;
+  color: beige;
+  text-align: center;
+}
+
+table tr {
+  background: #33439d;
+}
+
+.width10 {
+  width: 10%;
+}
+
+.width30 {
+  width: 30%;
+}
+
+.width60 {
+  width: 60%;
+}
+
+/********************************************************/
+/* レスポンシブ対応 メディアクエリを使ってCSSを切り替える */
+/********************************************************/
+@media screen and (max-width: 480px) {
+  label {
+    left: 0.1em;
+  }
+
+  textarea {
+    left: 0.1em;
+  }
+
+  .btn-area {
+    margin-left: 0.1em;
+  }
+
+  table {
+    width: 100%;
+    margin-left: 0.1em;
+  }
+}
+
+/*******************************************************/
+/* class=back                                         */
+/* id=btn99 backボタン                                 */
+/*******************************************************/
+.back {
+  text-align: left;
+}
+
+#btn99 {
+  padding: 0.5em;
+  border-radius: 0.3em;
+  color: whitesmoke;
+  font-size: 1.5em;
+  background: rgb(26, 212, 212);
+  cursor: pointer;
+}
+
+/* =========================================
+   通知ごとの背景画像（SweetAlert2）
+   ========================================= */
+.swal-error {
+  background: linear-gradient(
+      rgba(255, 255, 255, 0.4),
+      rgba(255, 255, 255, 0.4)
+    ),
+    url("../img/zzz.jpg") center / cover no-repeat !important;
+}
+
+.swal-question {
+  background: linear-gradient(
+      rgba(255, 255, 255, 0.4),
+      rgba(255, 255, 255, 0.4)
+    ),
+    url("../img/question.jpg") center / cover no-repeat !important;
+}
+
+.swal-success {
+  background: linear-gradient(
+      rgba(255, 255, 255, 0.4),
+      rgba(255, 255, 255, 0.4)
+    ),
+    url("../img/ok.jpg") center / cover no-repeat !important;
+}
+
+.swal2-title,
+.swal2-content,
+.swal2-html-container {
+  color: #000000 !important;
+  text-shadow: 0 1px 4px rgba(255, 255, 255, 0.9) !important;
+  font-weight: bold !important;
+}
+
+/* =========================================
+   アイコン（× / ? / ✓）を明るく・くっきりさせる
+   ========================================= */
+/* Error（×） */
+.swal2-popup .swal2-icon.swal2-error {
+  border-color: #ff1e1e !important;
+  background-color: rgba(255, 255, 255, 0.9) !important;
+  box-shadow: 0 0 14px rgba(255, 30, 30, 0.85) !important;
+}
+
+.swal2-popup .swal2-icon.swal2-error [class^="swal2-x-mark-line"] {
+  background-color: #ff1a1a !important;
+  height: 0.35em !important;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.95) !important;
+}
+
+/* Question（?） */
+.swal2-popup .swal2-icon.swal2-question {
+  color: #007bff !important;
+  border-color: #1e90ff !important;
+  background-color: rgba(255, 255, 255, 0.92) !important;
+  box-shadow: 0 0 14px rgba(30, 144, 255, 0.85) !important;
+  font-weight: bold !important;
+}
+
+/* Success（✓） */
+.swal2-popup .swal2-icon.swal2-success {
+  border-color: #00c853 !important;
+  color: #00c853 !important;
+  background-color: rgba(255, 255, 255, 0.92) !important;
+  box-shadow: 0 0 14px rgba(0, 200, 83, 0.85) !important;
+}
+
+.swal2-popup .swal2-icon.swal2-success [class^="swal2-success-line"] {
+  background-color: #00c853 !important;
+  height: 0.35em !important;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.95) !important;
+}
+
+.swal2-popup .swal2-icon.swal2-success .swal2-success-ring {
+  border-color: rgba(0, 200, 83, 0.65) !important;
+}
+
+.swal2-popup .swal2-icon.swal2-success .swal2-success-fix,
+.swal2-popup .swal2-icon.swal2-success .swal2-success-circular-line-left,
+.swal2-popup .swal2-icon.swal2-success .swal2-success-circular-line-right {
+  background-color: transparent !important;
+}
